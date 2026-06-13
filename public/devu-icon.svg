@@ -1,0 +1,18 @@
+<!-- devu-icon.svg -->
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradD" x1="0" y1="0" x2="64" y2="64">
+      <stop offset="0%" stop-color="#30CE95"/>
+      <stop offset="100%" stop-color="#1AAE7A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+
+  <path d="M22 16V48H34C42 48 48 42 48 32C48 22 42 16 34 16H22Z"
+        stroke="url(#gradD)"
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
