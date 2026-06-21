@@ -12,41 +12,49 @@ export default function App() {
       title: "TaskFlow Project",
       description: "A role-based task management platform built with Spring Boot and Spring Security, featuring secure authentication, user dashboards, and task tracking workflows.",
       tech: ["Spring Boot", "React", "MySQL", "JWT", "Hibernate"],
-      type: "software"
+      type: "software",
+      liveUrl: "https://task-frontend-ten-nu.vercel.app/", // Live Vercel Deployment Link
+      githubUrl: "https://github.com/devadharshini-fs"
     },
     {
-      title: "Player Mini CRUD PRoject",
+      title: "Player Mini CRUD Project",
       description: "Backend system built using microservices and REST APIs, focused on efficient database operations and reliable data handling.",
       tech: ["Java", "Spring Boot", "React", "MySQL", "JPA"],
-      type: "software"
+      type: "software",
+      liveUrl: "https://playerapp-frontend.vercel.app/", // Live Vercel Deployment Link
+      githubUrl: "https://github.com/devadharshini-fs"
     },
     {
       title: "IoT Smart Helmet",
       description: "Smart helmet system using IoT sensors to detect alcohol consumption and provide real-time GPS tracking for accident monitoring and safety alerts.",
       tech: ["Arduino", "MQ-3 Alcohol Sensor", "GPS Module (NEO-6M)", "Embedded C", "IoT"],
-      type: "hardware"
+      type: "hardware",
+      liveUrl: null, // Set to null for hardware systems
+      githubUrl: "https://github.com/devadharshini-fs"
     },
     {
       title: "Safety Patrolling robot",
       description: "Automated patrolling robot with live camera monitoring for security surveillance, enabling real-time observation of restricted or sensitive environments.",
       tech: ["Arduino", "ESP32-CAM / Camera Module", "Embedded C", "IoT", "Motor Driver (L298N)"],
-      type: "hardware"
+      type: "hardware",
+      liveUrl: null, // Set to null for hardware systems
+      githubUrl: "https://github.com/devadharshini-fs"
     }
   ];
 
   const skills = [
-  "Java",
-  "Spring Boot",
-  "React.js",
-  "MySQL",
-  "REST APIs",
-  "JWT Authentication",
-  "Hibernate",
-  "Data Structures & Algorithms",
-  "Git & GitHub",
-  "Postman",
-  "Maven"
-];
+    "Java",
+    "Spring Boot",
+    "React.js",
+    "MySQL",
+    "REST APIs",
+    "JWT Authentication",
+    "Hibernate",
+    "Data Structures & Algorithms",
+    "Git & GitHub",
+    "Postman",
+    "Maven"
+  ];
 
   const filtered = category === "all" ? projects : projects.filter(p => p.type === category);
 
@@ -74,12 +82,11 @@ export default function App() {
           <div className="hero-text">
             <span className="section-label">Electronics & Software Engineer</span>
             <h2>
-  Hi, I'm <span className="gradient-word">Devadharshini</span>
-</h2>
-
-<p className="hero-tagline">
-  Passionate Developer Creating Responsive and Scalable Web Applications
-</p>
+              Hi, I'm <span className="gradient-word">Devadharshini</span>
+            </h2>
+            <p className="hero-tagline">
+              Passionate Developer Creating Responsive and Scalable Web Applications
+            </p>
             <p style={{ color: "#9ca3af", fontSize: "1.1rem", lineHeight: "1.75", margin: 0, maxWidth: "560px" }}>
               B.E. Electronics and Communication Engineering student with a passion for Full Stack Java Development. Skilled in building responsive web applications using Java, Spring Boot, React, and MySQL while continuously expanding knowledge in software development and problem-solving.
             </p>
@@ -89,22 +96,19 @@ export default function App() {
             </div>
           </div>
 
-         <div className="metric-card">
-  <span className="section-label">Tech Focus</span>
-  <h3 className="big-stat">Full Stack</h3>
-  <p style={{ margin: "0.5rem 0 2rem 0", color: "#9ca3af", fontSize: "0.95rem" }}>
-    Java • Spring Boot • React • MySQL
-  </p>
-
-  <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "1.5rem" }}>
-    <p style={{ margin: "0.5rem 0", fontSize: "0.9rem", color: "#e5e7eb" }}>
-      Building scalable web applications and REST APIs
-    </p>
-  </div>
-</div>
+          <div className="metric-card">
+            <span className="section-label">Tech Focus</span>
+            <h3 className="big-stat">Full Stack</h3>
+            <p style={{ margin: "0.5rem 0 2rem 0", color: "#9ca3af", fontSize: "0.95rem" }}>
+              Java • Spring Boot • React • MySQL
+            </p>
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "1.5rem" }}>
+              <p style={{ margin: "0.5rem 0", fontSize: "0.9rem", color: "#e5e7eb" }}>
+                Building scalable web applications and REST APIs
+              </p>
+            </div>
+          </div>
         </section>
-
-
 
         {/* About Structural Definition */}
         <section id="about">
@@ -128,7 +132,7 @@ export default function App() {
 
         {/* Dynamic Project Workspace */}
         <section id="projects">
-          <div style={{ display: "flex", justifyContent: "between", alignItems: "flex-end", flexWrap: "wrap", gap: "1.5rem", marginBottom: "3rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1.5rem", marginBottom: "3rem" }}>
             <div style={{ flex: "1" }}>
               <span className="section-label">Featured Projects</span>
               <div className="section-title" style={{ margin: 0 }}>Engineering Projects</div>
@@ -155,7 +159,16 @@ export default function App() {
                 </div>
                 
                 <div style={{ display: "flex", gap: "1.5rem", marginTop: "2rem", fontSize: "0.85rem", fontWeight: "600" }}>
-                  <a href="https://github.com/devadharshini-fs" target="_blank" rel="noreferrer" style={{ color: "#34d399", textDecoration: "none" }}>Source Code ↗</a>
+                  {project.liveUrl ? (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" style={{ color: "#34d399", textDecoration: "none" }}>
+                      Launch System ↗
+                    </a>
+                  ) : (
+                    <span style={{ color: "#4b5563", cursor: "not-allowed" }}>Hardware System</span>
+                  )}
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" style={{ color: "#9ca3af", textDecoration: "none" }}>
+                    Source Code
+                  </a>
                 </div>
               </div>
             ))}
@@ -189,10 +202,27 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Contact Section */}
+        <section id="contact" style={{ marginBottom: "3rem" }}>
+          <div className="section-title">Let's Connect</div>
+          <p style={{ color: "#9ca3af", maxWidth: "500px", marginBottom: "2rem", lineHeight: "1.6" }}>
+            Currently targeting upcoming placement seasons and technical core/software internships. Drop an email or connect over professional networks.
+          </p>
+          <div className="cta-group" style={{ marginTop: 0 }}>
+            <a href="mailto:devadharshini616@gmail.com" className="btn-emerald">Email Directly</a>
+            <a href="https://github.com/devadharshini-fs" target="_blank" rel="noreferrer" className="btn-outline">GitHub</a>
+            {hasLinkedIn && (
+              <a href={myLinkedInUrl} target="_blank" rel="noreferrer" className="btn-outline">
+                LinkedIn
+              </a>
+            )}
+          </div>
+        </section>
       </main>
 
       <footer style={{ borderTop: "1px solid rgba(255,255,255,0.03)", padding: "3rem 0", textAlign: "center", color: "#4b5563", fontSize: "0.8rem", fontFamily: "monospace" }}>
-        © 2026 Devadharshini.
+        © 2026 Devadharshini. All Systems Operational.
       </footer>
     </div>
   );
